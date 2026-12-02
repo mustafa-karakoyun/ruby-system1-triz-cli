@@ -72,7 +72,9 @@ class OyunTest < Minitest::Test
     assert_includes metin, "Adım 3b — TRIZ çözüm adayı seçimi"
     assert_includes metin, "Adım 4 — Karne"
     assert_includes metin, "=== KARNE ==="
-    assert_includes metin, "Adım 3 (Çözüm): Model %80 Önbellekleme dedi (2. güçlü: %15 Paralelleştirme). Sen Paralelleştirme dedin → 2 ceza puanı."
+    assert_includes metin, "Adım 2 (Problem):"
+    assert_includes metin, "Adım 3a (Çelişki):"
+    assert_includes metin, "Adım 3b (Çözüm): Model %80 Önbellekleme dedi (2. güçlü: %15 Paralelleştirme). Sen Paralelleştirme dedin → 2 ceza puanı."
     assert_equal 3, istemci.cagrilar.length
   end
 

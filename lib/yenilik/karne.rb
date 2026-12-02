@@ -15,13 +15,20 @@ module Karne
     "Çözüm" => Katalog::COZUMLER
   }.freeze
 
+  ADIM_NUMARALARI = {
+    "Problem" => "2",
+    "Çelişki" => "3a",
+    "Çözüm" => "3b"
+  }.freeze
+
   BASLIKLAR = ["Adım", "Sen", "Model (%)", "2. güçlü (%)", "Puan", "Ceza", "Süre (ms)"].freeze
 
   def metin(sonuclar, kararlar, saglayici_adi: "Karar Modeli", renkli: false)
     satirlar = ["", Renk.kalin("=== KARNE ===", aktif: renkli)]
 
     sonuclar.each_with_index do |sonuc, indeks|
-      satirlar << satir_ozeti(sonuc, adim_no: indeks + 1, renkli:)
+      adim_no = ADIM_NUMARALARI.fetch(sonuc.adim, indeks + 1)
+      satirlar << satir_ozeti(sonuc, adim_no:, renkli:)
       satirlar << "  #{Renk.sari(sonuc.uyari, aktif: renkli)}" if sonuc.uyari
     end
 
@@ -72,7 +79,7 @@ module Karne
       ikinci_yuzde = (sonuc.ikinci_p * 100).round
 
       [
-        "#{indeks + 1}. #{sonuc.adim}",
+        "#{ADIM_NUMARALARI.fetch(sonuc.adim, indeks + 1)}. #{sonuc.adim}",
         Katalog.etiket(kume, sonuc.kullanici),
         "#{Katalog.etiket(kume, sonuc.model_secim)} (%#{model_yuzde})",
         "#{ikinci_ad} (%#{ikinci_yuzde})",

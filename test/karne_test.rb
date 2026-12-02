@@ -40,7 +40,12 @@ class KarneTest < Minitest::Test
 
     cikti = Karne.metin(sonuclar, kararlar, saglayici_adi: "Gemini Decision 1", renkli: false)
 
-    assert_includes cikti, "Adım 3 (Çözüm): Model %80 Önbellekleme dedi (2. güçlü: %15 Paralelleştirme). Sen Paralelleştirme dedin → 2 ceza puanı."
+    assert_includes cikti, "Adım 2 (Problem): Model %90 Performans / yavaşlık dedi"
+    assert_includes cikti, "Adım 3a (Çelişki): Model %70 Bellek tüketimi artışı dedi"
+    assert_includes cikti, "Adım 3b (Çözüm): Model %80 Önbellekleme dedi (2. güçlü: %15 Paralelleştirme). Sen Paralelleştirme dedin → 2 ceza puanı."
+    assert_includes cikti, "2. Problem"
+    assert_includes cikti, "3a. Çelişki"
+    assert_includes cikti, "3b. Çözüm"
     assert_match(/Adım\s+\|\s+Sen\s+\|\s+Model \(%\)\s+\|\s+2\. güçlü \(%\)/, cikti)
     assert_includes cikti, "Çelişki Avcısı"
     refute_match(/\e\[/, cikti)

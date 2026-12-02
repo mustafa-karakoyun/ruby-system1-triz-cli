@@ -164,19 +164,19 @@ Aşağıdaki karne çıktısı, **Gemini Decision 1** ile canlı API çağrısı
 Adım 4 — Karne
 
 === KARNE ===
-Adım 1 (Problem): Model %99 Code review darboğazı dedi (2. güçlü: %0 Hiçbiri / diğer). Sen Code review darboğazı dedin → +10 puan.
-Adım 2 (Çelişki): Model %46 Mimari karmaşıklık artışı dedi (2. güçlü: %44 Geliştirme ve test süresi artışı). Sen Geliştirme ve test süresi artışı dedin → 2 ceza puanı.
-Adım 3 (Çözüm): Model %87 Kademeli doğrulama dedi (2. güçlü: %7 Modüllere bölme). Sen Kademeli doğrulama dedin → +9 puan.
+Adım 2 (Problem): Model %99 Code review darboğazı dedi (2. güçlü: %0 Hiçbiri / diğer). Sen Code review darboğazı dedin → +10 puan.
+Adım 3a (Çelişki): Model %46 Mimari karmaşıklık artışı dedi (2. güçlü: %44 Geliştirme ve test süresi artışı). Sen Geliştirme ve test süresi artışı dedin → 2 ceza puanı.
+Adım 3b (Çözüm): Model %87 Kademeli doğrulama dedi (2. güçlü: %7 Modüllere bölme). Sen Kademeli doğrulama dedin → +9 puan.
 
-Adım       | Sen                              | Model (%)                       | 2. güçlü (%)                           | Puan | Ceza | Süre (ms)
------------+----------------------------------+---------------------------------+----------------------------------------+------+------+----------
-1. Problem | Code review darboğazı            | Code review darboğazı (%99)     | Hiçbiri / diğer (%0)                   |  +10 |    0 |       579
-2. Çelişki | Geliştirme ve test süresi artışı | Mimari karmaşıklık artışı (%46) | Geliştirme ve test süresi artışı (%44) |    0 |    2 |       585
-3. Çözüm   | Kademeli doğrulama               | Kademeli doğrulama (%87)        | Modüllere bölme (%7)                   |   +9 |    0 |       648
+Adım        | Sen                              | Model (%)                       | 2. güçlü (%)                           | Puan | Ceza | Süre (ms)
+------------+----------------------------------+---------------------------------+----------------------------------------+------+------+----------
+2. Problem  | Code review darboğazı            | Code review darboğazı (%99)     | Hiçbiri / diğer (%0)                   |  +10 |    0 |       822
+3a. Çelişki | Geliştirme ve test süresi artışı | Mimari karmaşıklık artışı (%46) | Geliştirme ve test süresi artışı (%44) |    0 |    2 |       616
+3b. Çözüm   | Kademeli doğrulama               | Kademeli doğrulama (%87)        | Modüllere bölme (%7)                   |   +9 |    0 |       505
 
 Toplam puan: +19 | Toplam ceza: 2 | Rozet: Çelişki Avcısı
 
-⏱ Karar modeli: ort. 604 ms (en hızlı 579 ms, en yavaş 648 ms) — 3 çağrı
+⏱ Karar modeli: ort. 648 ms (en hızlı 505 ms, en yavaş 822 ms) — 3 çağrı
    Generatif LLM ile kıyas (referans): aynı türden bir karar için LLM'ler saniyeler sürer
    (ders notu: 5–11 sn; TypeSafe'in kendi iş akışı testinde GPT-5.6 Terra 10.1 sn/vaka, Jev 0.4 sn/vaka).
    Bu turda karar modeli (Gemini Decision 1), 5 sn'lik referans LLM'den yaklaşık 8 kat hızlıydı.
@@ -190,7 +190,7 @@ Toplam puan: +19 | Toplam ceza: 2 | Rozet: Çelişki Avcısı
 Tüm birim ve uçtan uca akış testleri ağsız (`FakeKararIstemcisi` ve `StubHttp` ile) çalışır:
 
 ```text
-36 runs, 227 assertions, 0 failures, 0 errors, 0 skips
+36 runs, 241 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 ---
@@ -198,5 +198,5 @@ Tüm birim ve uçtan uca akış testleri ağsız (`FakeKararIstemcisi` ve `StubH
 ## 9. Hız Ölçüm Notu
 
 - Her `KararIstemcisi#sec` çağrısında `Process.clock_gettime(Process::CLOCK_MONOTONIC, :millisecond)` ile gerçek HTTP istek süresi (`sure_ms`) ölçülür.
-- Yukarıdaki canlı oturumda 3 karar çağrısı sırasıyla **579 ms**, **585 ms** ve **648 ms** (ortalama **604 ms**) sürmüştür.
+- Yukarıdaki canlı oturumda 3 karar çağrısı sırasıyla **822 ms**, **616 ms** ve **505 ms** (ortalama **648 ms**) sürmüştür.
 - Ekrandaki generatif LLM kıyas süresi ölçülmüş değil **referans** değerdir (`Karne::LLM_REFERANS_MS = 5000.0` ms — ders notu: 5–11 sn; TypeSafe iş akışı karşılaştırması: GPT-5.6 Terra 10,1 sn/vaka, Jev 0,4 sn/vaka; kaynak: [SmartScope](https://smartscope.blog/en/blog/jev-typesafe-decision-model-cost-latency/)).
